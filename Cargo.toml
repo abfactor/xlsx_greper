@@ -1,0 +1,10 @@
+[package]
+name = "xlsx_greper"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+calamine = { version = "0.33.0", features = ["chrono"] }
+clap = { version = "4.5.60", features = ["derive", "env"] }
+log = "0.4.29"
+simplelog = "0.12.2"
