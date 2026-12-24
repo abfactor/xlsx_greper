@@ -1,22 +1,24 @@
+use std::path::PathBuf;
+
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
 #[command(author, version, about)]
 pub struct Cli {
     #[command(subcommand)]
-    pub command: XslxCommand,
+    pub command: XlsxCommand,
 }
 
 #[derive(Subcommand)]
-pub enum XslxCommand {
+pub enum XlsxCommand {
     Convert {
-        file_from: String,
+        file_from: PathBuf,
         sheet_name: String,
-        file_to: String,
+        file_to: PathBuf,
     },
 
     Grep {
-        target_file: String,
+        target_file: PathBuf,
         sheet_name: String,
         pattern: String,
     },
